@@ -683,12 +683,14 @@ export function ComposerTool() {
         network: (network === 'mainnet' ? 'mainnet' : 'testnet') as 'testnet' | 'mainnet',
       });
       setSimResult(result);
+      if (result.success) {
       addRecentItem({
         category: 'composer',
         title: `Composed Tx (${operations.length} op${operations.length !== 1 ? 's' : ''})`,
         subtitle: `Simulated successfully on ${network}`,
         href: '/composer',
       });
+      }
     } catch (e) {
       setSimError(apiErrorMessage(e, 'Simulation error'));
     } finally {
